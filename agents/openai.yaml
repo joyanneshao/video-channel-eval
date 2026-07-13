@@ -1,0 +1,9 @@
+interface:
+  display_name: "Video Channel Eval"
+  short_description: "Evaluate a video-generation API channel (wallet/x402 or api_key) end-to-end with capability probing and procurement decision framework."
+  default_prompt: "Use $video-channel-eval to evaluate a video model channel end-to-end."
+
+policy:
+  # Real evaluations spend real money (wallet USDC or API key billing).
+  # Require explicit invocation to avoid implicit/accidental runs.
+  allow_implicit_invocation: false

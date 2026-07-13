@@ -1,0 +1,45 @@
+{
+  "model": "bytedance/seedance-2.0-fast",
+  "mode": "t2v",
+  "status": "OK",
+  "elapsed_s": 233.7,
+  "capability": "SUPPORTED",
+  "video_url": "https://blockrun.ai/api/media/media/videos/2026/05/20/video_7ba204704dd648e8a708aa56-ba969fde.mp4",
+  "prompt_variant": "P-t2v-增强",
+  "tx_ref": "0x6f65e0b4977d897be0cc367486c69cf39b19ee604529b6d8525624340ee1ba45",
+  "cost_before": {
+    "value": "9.1445",
+    "unit": "USDC",
+    "source": "basescan",
+    "ref": "0x2B4Ee3387008E5fF1A9996fc8B48D2fd61389037"
+  },
+  "cost_after": {
+    "value": "8.4464",
+    "unit": "USDC",
+    "source": "basescan",
+    "ref": "0x2B4Ee3387008E5fF1A9996fc8B48D2fd61389037"
+  },
+  "cost_delta": "-0.6981",
+  "raw_response": {
+    "created": 1779267951,
+    "model": "bytedance/seedance-2.0-fast",
+    "data": [
+      {
+        "url": "https://blockrun.ai/api/media/media/videos/2026/05/20/video_7ba204704dd648e8a708aa56-ba969fde.mp4",
+        "duration_seconds": 5,
+        "request_id": "video_7ba204704dd648e8a708aa56",
+        "backed_up": true
+      }
+    ],
+    "txHash": "0x6f65e0b4977d897be0cc367486c69cf39b19ee604529b6d8525624340ee1ba45"
+  },
+  "verified": {
+    "video": {
+      "width": 864,
+      "height": 496,
+      "duration": 5.041667,
+      "r_frame_rate": "24/1",
+      "codec": "h264"
+    }
+  }
+}

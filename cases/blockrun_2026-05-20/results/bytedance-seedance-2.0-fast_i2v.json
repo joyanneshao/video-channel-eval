@@ -1,0 +1,18 @@
+{
+  "model": "bytedance/seedance-2.0-fast",
+  "mode": "i2v",
+  "status": "FAIL_500",
+  "elapsed_s": 4.2,
+  "capability": "RETRY",
+  "video_url": null,
+  "tx_ref": null,
+  "cost_before": {"value": null, "unit": "USDC", "source": "not_recorded", "ref": "0x2B4Ee3387008E5fF1A9996fc8B48D2fd61389037"},
+  "cost_after":  {"value": null, "unit": "USDC", "source": "not_recorded", "ref": "0x2B4Ee3387008E5fF1A9996fc8B48D2fd61389037"},
+  "cost_delta": "0",
+  "_note": "x402 协议下失败 0 扣款(SOP §5.1)。重测 1 次仍 500(report.md §5 第 2 行)。当时还以同一图+P-i2v 测了 bytedance/seedance-2.0,也是 HTTP 500,但没单独保存 error 文件;归档时若要补可参照本结构。",
+  "error": {
+    "status_code": 500,
+    "message": "Submit failed: HTTP 500",
+    "response": {"message": "Internal server error", "code": null}
+  }
+}

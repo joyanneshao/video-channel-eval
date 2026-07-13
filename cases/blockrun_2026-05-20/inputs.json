@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "frozen_at": "2026-05-20T00:00:00Z",
+  "image_url": "https://q4.itc.cn/images01/20250502/6d5251b5774940f88a618d7780825bfd.jpeg",
+  "prompt_i2v": "用这个美女做一个宋朝装扮的公主被人一箭射入水中昏迷的场景",
+  "prompt_t2v": "一位宋朝装扮的美丽公主被人一箭射入水中昏迷的场景,古风电影感,水花飞溅,慢动作",
+  "duration_s": 5,
+  "test_matrix": [
+    {"mode": "i2v", "input": "image_url + prompt_i2v"},
+    {"mode": "t2v", "input": "prompt_t2v only"}
+  ],
+  "_note": "归档样本。当时还跑了一个'P-t2v-增强'变体(含人物外貌特征文字化的 prompt),对应 bytedance-seedance-2.0-fast_t2v_enhanced.json 和 bytedance-seedance-2.0_t2v.json;标准 t2v 用的是上面的 prompt_t2v(='基础'版本),对应 bytedance-seedance-2.0-fast_t2v_basic.json。"
+}

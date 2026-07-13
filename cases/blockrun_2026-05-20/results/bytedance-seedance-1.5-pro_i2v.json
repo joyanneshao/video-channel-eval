@@ -1,0 +1,45 @@
+{
+  "model": "bytedance/seedance-1.5-pro",
+  "mode": "i2v",
+  "status": "OK",
+  "elapsed_s": null,
+  "capability": "SUPPORTED",
+  "video_url": "https://blockrun.ai/api/media/media/videos/2026/05/20/video_ae7a676fd80f4411b8e8457c-92c2ee40.mp4",
+  "tx_ref": "0x5109955e1b971d10d95b65e2efc6e5b8336963515b12781d4e12c064fa9b1940",
+  "cost_before": {
+    "value": null,
+    "unit": "USDC",
+    "source": "not_recorded",
+    "ref": "0x2B4Ee3387008E5fF1A9996fc8B48D2fd61389037"
+  },
+  "cost_after": {
+    "value": null,
+    "unit": "USDC",
+    "source": "not_recorded",
+    "ref": "0x2B4Ee3387008E5fF1A9996fc8B48D2fd61389037"
+  },
+  "cost_delta": "-0.23",
+  "_note": "1.5-pro 这条是基线/辅助验证产物;原始 result_15pro_user.json 未记 elapsed/精确 delta,这里 delta 取 report.md §5 辅助验证表的近似值。原文件 data[0].duration_seconds 为 0(SDK 返回字段异常,实际视频时长 ffprobe 实测为 5.04s,见 report.md §7)。",
+  "raw_response": {
+    "created": 1779265881,
+    "model": "bytedance/seedance-1.5-pro",
+    "data": [
+      {
+        "url": "https://blockrun.ai/api/media/media/videos/2026/05/20/video_ae7a676fd80f4411b8e8457c-92c2ee40.mp4",
+        "duration_seconds": 0,
+        "request_id": "video_ae7a676fd80f4411b8e8457c",
+        "backed_up": true
+      }
+    ],
+    "txHash": "0x5109955e1b971d10d95b65e2efc6e5b8336963515b12781d4e12c064fa9b1940"
+  },
+  "verified": {
+    "video": {
+      "width": 496,
+      "height": 864,
+      "duration": 5.041667,
+      "r_frame_rate": "24/1",
+      "codec": "h264"
+    }
+  }
+}

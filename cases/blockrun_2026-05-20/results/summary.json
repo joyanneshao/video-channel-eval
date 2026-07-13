@@ -1,0 +1,41 @@
+{
+  "channel_id": "blockrun",
+  "auth_mode": "wallet",
+  "inputs_sha256": "771df802ac4bfe87cabcddaf32fa09a7e6bcb8823dace2c98a4d8eccb3328788",
+  "started_at": "2026-05-20T07:30:00Z",
+  "finished_at": "2026-05-20T10:25:00Z",
+  "dry_run": false,
+  "wallet_address": "0x2B4Ee3387008E5fF1A9996fc8B48D2fd61389037",
+  "cells_planned": [
+    {"model": "bytedance/seedance-2.0-fast", "mode": "i2v"},
+    {"model": "bytedance/seedance-2.0-fast", "mode": "t2v"},
+    {"model": "bytedance/seedance-2.0", "mode": "i2v"},
+    {"model": "bytedance/seedance-2.0", "mode": "t2v"},
+    {"model": "bytedance/seedance-1.5-pro", "mode": "i2v"},
+    {"model": "bytedance/seedance-1.5-pro", "mode": "t2v"}
+  ],
+  "capabilities": {
+    "bytedance/seedance-2.0-fast": {"i2v": "RETRY", "t2v": "SUPPORTED"},
+    "bytedance/seedance-2.0":      {"i2v": "RETRY", "t2v": "SUPPORTED"},
+    "bytedance/seedance-1.5-pro":  {"i2v": "SUPPORTED", "t2v": "not_tested"}
+  },
+  "initial_cost_baseline": {
+    "value": "9.74",
+    "unit": "USDC",
+    "source": "basescan",
+    "ref": "0x2B4Ee3387008E5fF1A9996fc8B48D2fd61389037"
+  },
+  "final_cost_baseline": {
+    "value": "4.18",
+    "unit": "USDC",
+    "source": "basescan",
+    "ref": "0x2B4Ee3387008E5fF1A9996fc8B48D2fd61389037"
+  },
+  "total_spent": "5.56",
+  "_note": [
+    "归档样本(不是从 run_matrix.py 直接生成,而是事后从 blockrun-test/ 重构而来)。",
+    "2.0-fast i2v / 2.0 i2v 5 次调用全 HTTP 500;x402 协议保证失败 0 扣款,total_spent 全部来自成功的 t2v + 1.5-pro i2v。",
+    "1.5-pro t2v 当时未单独测试,这里标 not_tested。",
+    "原始产物在 ~/workspace/blockrun-test/ 保留(.env 已暴露视为废弃)。"
+  ]
+}

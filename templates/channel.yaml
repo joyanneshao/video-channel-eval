@@ -1,0 +1,29 @@
+# Channel configuration template.
+# Copy to reports/<channel>_<YYYY-MM-DD>/channel.yaml and fill in values.
+# Schema source: SOP §1.5.
+
+channel_id: "<CHANNEL_ID>"                  # 短名,用于产物路径,如 blockrun / volcengine / replicate
+display_name: "<HUMAN_READABLE_NAME>"        # 报告里显示用,如 "BlockRun.ai"
+
+auth:
+  mode: "<wallet|api_key>"                   # x402 钱包 或 Bearer API key
+  key_env: "<ENV_VAR_NAME>"                  # 凭据从哪个环境变量读,如 BLOCKRUN_WALLET_KEY / VOLCENGINE_API_KEY
+  base_url: null                             # wallet 模式通常 null(SDK 内置);api_key 模式必填
+
+sdk:
+  package: "<PIP_PACKAGE_NAME>"              # PyPI 包名,如 blockrun-llm;留空则适配器需自写 HTTP 客户端
+  client_class: "<CLIENT_CLASS>"             # 适配器内 import 时的客户端类名,如 VideoClient
+
+models:                                       # 待评测的模型 ID 列表(用渠道的 ID 命名习惯)
+  - "<MODEL_ID_1>"
+  - "<MODEL_ID_2>"
+
+cost_tracking:
+  method: "<wallet_delta|billing_api|estimate>"
+  # wallet_delta : 钱包余额差(由 adapter.get_cost_baseline 取自链上)
+  # billing_api  : 渠道账单接口
+  # estimate     : 文档单价 × 用量(精度最差,慎用)
+  billing_api: null                          # api_key 模式下的账单接口 URL(可选)
+  unit_price_doc:                            # 文档报价(用于对照渠道是否加价),格式 model_id: price_per_second_usd
+    # "<MODEL_ID_1>": 0.15
+  fail_charges: "<yes|no|unknown>"           # 失败请求是否扣款(api_key 模式发布前必须实测填值;wallet 模式填 no)

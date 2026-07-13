@@ -1,0 +1,25 @@
+channel_id: "blockrun"
+display_name: "BlockRun.ai"
+
+auth:
+  mode: "wallet"
+  key_env: "BLOCKRUN_WALLET_KEY"
+  base_url: null
+
+sdk:
+  package: "blockrun-llm"
+  client_class: "VideoClient"
+
+models:
+  - "bytedance/seedance-2.0-fast"
+  - "bytedance/seedance-2.0"
+  - "bytedance/seedance-1.5-pro"
+
+cost_tracking:
+  method: "wallet_delta"
+  billing_api: null
+  unit_price_doc:
+    "bytedance/seedance-2.0-fast": 0.15   # $/s per SDK docstring
+    "bytedance/seedance-2.0": 0.30        # $/s per SDK docstring
+    "bytedance/seedance-1.5-pro": 0.03    # $/s per SDK docstring(实测约$0.03/s = $0.15/5s)
+  fail_charges: "no"                       # x402 协议保证失败 0 扣款

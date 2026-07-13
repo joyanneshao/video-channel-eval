@@ -1,0 +1,184 @@
+# price_catalog.yaml — 跨渠道 per-video 价格目录(USD)
+#
+# 单位口径(强制锁定才能横向对比):
+#   - per_video_usd:  5 秒一个视频 = 1 个 per-video,无论 t2v 还是 i2v
+#   - generate_audio: false(纯视频成本,不混入音频)
+#   - ratio:           同一分辨率档下不影响价格
+#
+# 用 scripts/price_catalog.py 维护:
+#   add  reports/<dir>     从评测产物自动抽取写入
+#   dump                   渲染 pivot 表
+#   compare <a> <b>        跨渠道对比
+#   validate               检查 last_updated 是否 > 30 天
+
+last_updated: "2026-05-21"
+exchange_rate:
+  usd_to_cny: 7.2
+  notes: "2026-05 估算,CNY 价目转 USD 时使用"
+
+# input_type 取值:
+#   t2v               — text-to-video(无图,无视频参考)
+#   i2v               — image-to-video(单图参考)
+#   no_video          — 火山官方表合并 t2v + i2v 为同档(火山表暗示同价)
+#   first_last_frame  — 首尾帧
+#   video_ref         — 含视频参考(pro 独有)
+#
+# source 取值:
+#   doc               — 渠道官方报价表
+#   measured_backend  — 渠道后台扣款(api_key 类)
+#   measured_wallet   — 钱包链上扣款(wallet/x402 类)
+
+entries:
+  # ════════════════════════════════════════════════════════════════
+  # 火山海外 BytePlus / Dreamina(权威源:官方报价表)
+  # ════════════════════════════════════════════════════════════════
+  - channel: volcengine
+    model: dreamina-seedance-2.0-fast
+    input_type: no_video
+    resolution: 480p
+    per_video_usd: 0.28
+    source: doc
+    sample_size: null
+    measured_at: null
+    notes: "BytePlus Dreamina 官方表;t2v + i2v(图输入)同价"
+
+  - channel: volcengine
+    model: dreamina-seedance-2.0-fast
+    input_type: no_video
+    resolution: 720p
+    per_video_usd: 0.60
+    source: doc
+    notes: "BytePlus Dreamina 官方表"
+
+  - channel: volcengine
+    model: dreamina-seedance-2.0-fast
+    input_type: no_video
+    resolution: 1080p
+    per_video_usd: null
+    source: doc
+    notes: "Not supported(官方表标记)"
+
+  - channel: volcengine
+    model: dreamina-seedance-2.0
+    input_type: no_video
+    resolution: 480p
+    per_video_usd: 0.35
+    source: doc
+
+  - channel: volcengine
+    model: dreamina-seedance-2.0
+    input_type: no_video
+    resolution: 720p
+    per_video_usd: 0.76
+    source: doc
+
+  - channel: volcengine
+    model: dreamina-seedance-2.0
+    input_type: no_video
+    resolution: 1080p
+    per_video_usd: 1.87
+    source: doc
+
+  # input_with_video(pro 才支持的视频参考输入,官方表另算)— 待截图录入
+  # TODO: 补 dreamina-seedance-2.0 · video_ref · 480p/720p/1080p
+
+  # ════════════════════════════════════════════════════════════════
+  # 筷子科技 · 丽帧视频 2.0(实测后台扣款)
+  # ════════════════════════════════════════════════════════════════
+  - channel: kuaizi
+    model: fast
+    input_type: i2v
+    resolution: 480p
+    per_video_usd: 0.257
+    per_video_native:
+      value: 1.85
+      unit: points
+      cny: 1.85
+    source: measured_backend
+    sample_size: 1
+    measured_at: "2026-05-21"
+    task_id: "kz-cgt-179132232433139735087908ec7c1e465897fa733142b9027d"
+    notes: "smoke 单点;比火山 fast no_video $0.28 便宜 8%"
+
+  - channel: kuaizi
+    model: pro
+    input_type: i2v
+    resolution: 480p
+    per_video_usd: 0.318
+    per_video_native:
+      value: 2.29
+      unit: points
+      cny: 2.29
+    source: measured_backend
+    sample_size: 1
+    measured_at: "2026-05-21"
+    task_id: "kz-cgt-1791334561632747754de153ade014484ba8e3653f3db93297"
+    notes: "smoke 单点;比火山 full no_video $0.35 便宜 9%;但 prompt 与 fast 不同,严格对比 mode 维度需重跑"
+
+  # ════════════════════════════════════════════════════════════════
+  # BlockRun(实测钱包扣款,USDC ≈ USD)
+  # ════════════════════════════════════════════════════════════════
+  - channel: blockrun
+    model: bytedance/seedance-2.0-fast
+    input_type: t2v
+    resolution: 480p
+    per_video_usd: 0.5955
+    source: measured_wallet
+    sample_size: 1
+    measured_at: "2026-05-20"
+    tx_ref: "0x7512ac8061e3c4cd63e4d2dfb71d3607d4b1716ebcc4c48ab2623a2eea1dd5ce"
+    notes: "P-t2v-基础 prompt;比火山 fast no_video $0.28 贵 113%"
+
+  - channel: blockrun
+    model: bytedance/seedance-2.0-fast
+    input_type: t2v
+    resolution: 480p
+    per_video_usd: 0.6981
+    source: measured_wallet
+    sample_size: 1
+    measured_at: "2026-05-20"
+    tx_ref: "0x6f65e0b4977d897be0cc367486c69cf39b19ee604529b6d8525624340ee1ba45"
+    notes: "P-t2v-增强 prompt;同模型同 prompt 两次实测 $0.5955-0.6981,17% 方差"
+
+  - channel: blockrun
+    model: bytedance/seedance-2.0
+    input_type: t2v
+    resolution: 480p
+    per_video_usd: 2.0449
+    source: measured_wallet
+    sample_size: 1
+    measured_at: "2026-05-20"
+    tx_ref: "0x2d3bf9c52b65904b0f3b7821908be9a0918ea84ef55accf1007aca3d819795ad"
+    notes: "P-t2v-增强 prompt;比火山 full no_video $0.35 贵 484%"
+
+  - channel: blockrun
+    model: bytedance/seedance-1.5-pro
+    input_type: i2v
+    resolution: 480p
+    per_video_usd: 0.23
+    source: measured_wallet
+    sample_size: 1
+    measured_at: "2026-05-20"
+    tx_ref: "0x5109955e1b971d10d95b65e2efc6e5b8336963515b12781d4e12c064fa9b1940"
+    notes: "近似值,原始 result 未精确记 delta"
+
+  # 失败 cell(不计价格,但保留为'渠道侧不支持'证据):
+  - channel: blockrun
+    model: bytedance/seedance-2.0-fast
+    input_type: i2v
+    resolution: 480p
+    per_video_usd: null
+    source: measured_wallet
+    sample_size: 5
+    measured_at: "2026-05-20"
+    notes: "5 次 i2v 全 HTTP 500;x402 失败 0 扣款;能力分类 RETRY,不能定性为'不支持'"
+
+  - channel: blockrun
+    model: bytedance/seedance-2.0
+    input_type: i2v
+    resolution: 480p
+    per_video_usd: null
+    source: measured_wallet
+    sample_size: 1
+    measured_at: "2026-05-20"
+    notes: "i2v HTTP 500;同 2.0-fast 现象"

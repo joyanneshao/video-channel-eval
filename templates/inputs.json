@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "frozen_at": "<ISO_TS,例:2026-05-21T08:00:00Z>",
+  "image_url": "<PUBLIC_IMAGE_URL,任一渠道都能直链访问的 https 图片>",
+  "prompt_i2v": "<必须依赖图,用'这个/她/这张图里的...'指代图中元素;场景关键词与 prompt_t2v 一致>",
+  "prompt_t2v": "<不依赖图但语义等价的场景描述,场景/动作/风格关键词必须与 prompt_i2v 等价>",
+  "duration_s": 5,
+  "test_matrix": [
+    {"mode": "i2v", "input": "image_url + prompt_i2v"},
+    {"mode": "t2v", "input": "prompt_t2v only"}
+  ]
+}
